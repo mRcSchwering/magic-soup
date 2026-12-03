@@ -373,6 +373,9 @@ class World(TensorClass):
         Coordinates are updated in place. Each selected cell is placed on a distinct,
         randomly chosen free voxel (its own vacated voxel is eligible).
         """
+        if self.cells.c == 0:
+            return
+
         if mask is None:
             mask = self.cells.alive.clone()
         else:
@@ -397,6 +400,9 @@ class World(TensorClass):
 
         Coordinates are updated in place.
         """
+        if self.cells.c == 0:
+            return self.cells.alive
+
         if mask is None:
             mask = self.cells.alive.clone()
         else:
@@ -422,6 +428,9 @@ class World(TensorClass):
         """
         cells = self.cells
         culture = self.culture
+        if cells.c == 0:
+            return cells.alive
+
         if mask is None:
             mask = cells.alive.clone()
         else:
@@ -463,6 +472,9 @@ class World(TensorClass):
         """
         cells = self.cells
         culture = self.culture
+        if cells.c == 0:
+            return
+
         if mask is None:
             mask = cells.alive.clone()
         else:
@@ -498,6 +510,9 @@ class World(TensorClass):
         Clears dead cells' genomes first, then mutates the selected
         living cells and updates their proteomes.
         """
+        if self.cells.c == 0:
+            return
+
         # forces host sync
         # clear dead genomes so the arena stays compact and dead cells aren't hit
         alive_host = self.cells.reconcile_host()

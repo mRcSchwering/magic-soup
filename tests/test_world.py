@@ -271,6 +271,7 @@ def test_add_cells(caplog, world: World, n_add: int, exp_n_add: int) -> None:
 @pytest.mark.parametrize(
     "n_spawn, n_resp",
     [
+        (0, 0),  # 0 cells
         (10, 10),  # resuspend all
         (100, 100),  # resuspend all
         (50, 25),  # resuspend half
@@ -326,6 +327,7 @@ def test_resuspend_cells(world: World, n_spawn: int, n_resp: int) -> None:
 @pytest.mark.parametrize(
     "n_spawn, n_migrate, n_succ",
     [
+        (0, 0, 0),  # 0 cells
         (10, 10, 10),  # all migrate successfully
         (10, 5, 5),  # half migrate successfully
         (90, 90, 30),  # only a few can migrate (10 for each round)
@@ -386,6 +388,7 @@ def test_migrate_cells(world: World, n_spawn: int, n_migrate: int, n_succ: int) 
 @pytest.mark.parametrize(
     "n_spawn, n_divide, n_succ",
     [
+        (0, 0, 0),  # 0 cells
         (10, 10, 10),  # all divide successfully
         (10, 5, 5),  # half divide successfully)
         (90, 90, 10),  # some cant divide
@@ -451,6 +454,7 @@ def test_divide_cells(world: World, n_spawn: int, n_divide: int, n_succ: int) ->
 @pytest.mark.parametrize(
     "n_spawn, n_mutate",
     [
+        (0, 0),  # 0 cells
         (50, 50),  # mutate all
         (50, 25),  # mutate some
         (50, 0),  # mutate none
@@ -549,6 +553,7 @@ def test_mutate_cells_reconciles_deferred_host_state(world: World) -> None:
 @pytest.mark.parametrize(
     "n_spawn, n_kill",
     [
+        (0, 0),  # 0 cells
         (50, 50),  # kill all
         (50, 25),  # kill some
         (50, 0),  # kill none

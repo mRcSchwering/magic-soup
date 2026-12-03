@@ -36,7 +36,6 @@ dev = [
   "pytest>=9,<10",   # testing
   "ty>=1,<2",        # linting
   "ruff>=0,<1",      # linting
-  "pylint>=4,<5",    # linting
   "plotnine>=0,<1",  # plotting
   "edlib>=1,<2",     # Needleman-Wunsch using Levenshtein distance
   "z3-solver>=5,<6", # estimating molecule energies
