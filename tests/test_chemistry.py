@@ -1,5 +1,41 @@
+import subprocess
+import sys
+from pathlib import Path
+
 import pytest
-from magicsoup.chemistry import Chemistry, Molecule, Reaction
+from magicsoup.chemistry import Chemistry, Molecule, Reaction, _hash
+
+_RUNNER = """
+import json
+import sys
+
+from magicsoup.chemistry import _hash
+
+name = sys.argv[1]
+print(json.dumps(_hash(name)))
+"""
+
+
+def _get_hash_in_new_proc(runner: Path, name: str) -> int:
+    result = subprocess.run(
+        [sys.executable, str(runner), name],
+        capture_output=True,
+        text=True,
+        check=True,
+        env={"PYTHONHASHSEED": "random"},  # explicitly vary the salt
+    )
+    return int(result.stdout.strip())
+
+
+@pytest.mark.slow
+def test_hashes_stable_over_multiple_runs(tmp_path: Path) -> None:
+    runner = tmp_path / "runner.py"
+    runner.write_text(_RUNNER, encoding="utf-8")
+    for name in ["CO2", ".", "", "Ünïcödé", str(12938)]:
+        expected = _hash(name)
+        for _ in range(2):
+            actual = _get_hash_in_new_proc(runner=runner, name=name)
+            assert actual == expected
 
 
 def test_molecule_equality() -> None:

@@ -338,7 +338,7 @@ def test_genomics_domain_likelihoods() -> None:
     n_genomes = 1000
     genome_size = 1000
 
-    genomics = Genomics()  # type: ignore
+    genomics = Genomics()
     genomes = StrArray.from_strings([random_genome(s=genome_size) for _ in range(n_genomes)])
 
     # translate into lists

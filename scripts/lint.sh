@@ -4,8 +4,8 @@
 #
 set -x
 uv lock --check
-uv run mypy python
-uv run mypy tests
+uv run ty check python
+uv run ty check tests
 uv run ruff check --fix
 uv run pylint python
 uv run pylint performance

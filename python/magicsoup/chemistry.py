@@ -1,5 +1,11 @@
+import hashlib
 from collections import Counter
 from collections.abc import Iterable
+
+
+def _hash(text: str) -> int:
+    digest = hashlib.sha256(text.encode("utf-8")).digest()
+    return int.from_bytes(digest[:8], "big")
 
 
 class Molecule:
@@ -42,7 +48,7 @@ class Molecule:
         self.half_life = half_life
         self.diffusivity = diffusivity
         self.permeability = permeability
-        self._hash = hash(self.name)
+        self._hash = _hash(self.name)
 
     def __hash__(self) -> int:
         return self._hash
@@ -95,7 +101,7 @@ class Reaction:
     def __init__(self, substrates: Iterable[Molecule], products: Iterable[Molecule]) -> None:
         self.substrates = tuple(sorted(substrates))
         self.products = tuple(sorted(products))
-        self._hash = hash(tuple(sorted([self.substrates, self.products])))
+        self._hash = _hash(str(tuple(sorted([self.substrates, self.products]))))
 
     def __hash__(self) -> int:
         return self._hash
